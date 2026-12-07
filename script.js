@@ -276,11 +276,6 @@ function displayQuestion() {
     "aria-valuenow",
     currentQuestion + 1
   );
-
-  selectionHint.textContent =
-    selectedAnswers[currentQuestion] === null
-      ? "Select the answer that best reflects your experience."
-      : "Answer selected! Continue when you're ready.";
 }
 
 
