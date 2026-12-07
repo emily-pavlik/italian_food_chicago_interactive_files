@@ -8,10 +8,6 @@ const questions = [
         scores: { beef: 0, pizza: 0, vesuvio: 0 }
       },
       {
-        text: "Yes, I have Italian ancestry from multiple regions.",
-        scores: { beef: 0, pizza: 0, vesuvio: 0 }
-      },
-      {
         text: "No, but I have connections to Italian culture.",
         scores: { beef: 0, pizza: 0, vesuvio: 0 }
       },
