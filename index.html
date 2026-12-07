@@ -1,63 +1,163 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Explore how Italian food traditions became part of Chicago's food identity." />
-  <title>What Chicago Dish Are You? </title>
+  <meta name="description" content="Explore how Italian heritage, regional traditions, and cultural influences shaped Chicago's Italian-American food identity." />
+
+  <title>From Italy to Chicago: What's Your Dish?</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="styles.css" />
   <script src="script.js" defer></script>
 </head>
+
 <body>
   <main class="page-shell">
+
+    <!-- INTRODUCTION -->
     <header class="intro">
-      <h1>Which Chicago Italian Dish Are You?</h1>
+      <p class="question-kicker">FROM ITALY TO CHICAGO</p>
+
+      <h1>What's Your Chicago Dish?</h1>
+
       <p class="intro-copy">
-        Answer six questions about your tastes, traditions, and approach to food.
-        Your choices will reveal which iconic Chicago Italian dish matches your personality:
-        Italian beef, deep-dish pizza, or chicken Vesuvio.
+        Italian cuisine has traveled across generations, regions, and
+        cultures to become an important part of Chicago's food identity.
+        Explore the connections between Italian heritage, regional
+        traditions, and local food culture.
+
+        Answer six questions about your background, culinary preferences,
+        and experiences with Italian cuisine to discover which iconic
+        Chicago Italian-American dish reflects your food story.
       </p>
     </header>
 
+
+    <!-- QUESTIONNAIRE -->
     <section class="experience" aria-labelledby="question-heading">
+
       <div class="progress-meta">
-        <span class="eyebrow">YOUR CHICAGO DISH MATCH</span>
-        <span id="question-count" class="question-count">Question 1 of 6</span>
+        <span class="eyebrow">EXPLORE YOUR FOOD STORY</span>
+
+        <span id="question-count" class="question-count">
+          Question 1 of 6
+        </span>
       </div>
-      <div class="progress-track" role="progressbar" aria-label="Questionnaire progress" aria-valuemin="0" aria-valuemax="6" aria-valuenow="1">
+
+      <div
+        class="progress-track"
+        role="progressbar"
+        aria-label="Questionnaire progress"
+        aria-valuemin="0"
+        aria-valuemax="6"
+        aria-valuenow="1"
+        id="progress-bar"
+      >
         <div class="progress-fill" id="progress-fill"></div>
       </div>
 
+
+      <!-- QUESTION CARD -->
       <div class="question-card" id="question-card">
-        <p class="question-kicker" id="question-kicker">QUESTION 1</p>
-        <h2 id="question-heading">Loading your first question…</h2>
+
+        <p class="question-kicker" id="question-kicker">
+          QUESTION 1
+        </p>
+
+        <h2 id="question-heading">
+          Loading your first question...
+        </h2>
+
         <p class="question-context" id="question-context"></p>
+
         <div class="answer-grid" id="answer-grid"></div>
+
+
+        <!-- NAVIGATION -->
         <div class="navigation">
-          <button class="nav-button back-button" id="back-button" type="button" disabled>← Back</button>
-          <button class="nav-button next-button" id="next-button" type="button" disabled>Next →</button>
+
+          <button
+            class="nav-button back-button"
+            id="back-button"
+            type="button"
+            disabled
+          >
+            ← Back
+          </button>
+
+          <button
+            class="nav-button next-button"
+            id="next-button"
+            type="button"
+            disabled
+          >
+            Next →
+          </button>
+
         </div>
-        <p class="selection-hint" id="selection-hint" aria-live="polite">Choose an answer to continue.</p>
+
+        <p
+          class="selection-hint"
+          id="selection-hint"
+          aria-live="polite"
+        >
+          Select the answer that best reflects your experience.
+        </p>
+
       </div>
 
-      <section class="result-card" id="result-card" hidden aria-live="polite">
-        <p class="question-kicker">YOUR CHICAGO DISH MATCH</p>
-        <h2 id="result-title">Your food story</h2>
+
+      <!-- RESULTS -->
+      <section
+        class="result-card"
+        id="result-card"
+        hidden
+        aria-live="polite"
+      >
+
+        <p class="question-kicker">
+          YOUR CHICAGO DISH MATCH
+        </p>
+
+        <h2 id="result-title">
+          Your food story
+        </h2>
+
         <p id="result-copy"></p>
+
         <div class="result-note" id="result-note"></div>
+
         <div class="navigation result-navigation">
-          <button class="nav-button back-button" id="restart-button" type="button">↻ Start again</button>
+
+          <button
+            class="nav-button back-button"
+            id="restart-button"
+            type="button"
+          >
+            ↻ Explore Again
+          </button>
+
         </div>
+
       </section>
+
     </section>
 
+
+    <!-- FOOTER -->
     <footer class="page-footer">
       <span>
-        Student-created concept. AI tools assisted with coding and development.        </span>
+        Student-created interactive exploring Italian-American food
+        traditions and Chicago's culinary identity.
+      </span>
     </footer>
+
   </main>
 </body>
 </html>
