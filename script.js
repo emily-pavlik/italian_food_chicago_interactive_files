@@ -1,4 +1,3 @@
-
 const questions = [
   {
     kicker: "CULTURAL BACKGROUND",
