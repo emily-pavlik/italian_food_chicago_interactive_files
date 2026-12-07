@@ -2,8 +2,6 @@ const questions = [
   {
     kicker: "CULTURAL BACKGROUND",
     question: "Do you have Italian heritage?",
-    context:
-      "Italian immigration helped shape the food traditions and cultural identity of communities throughout Chicago. We want to understand the cultural connections represented by participants.",
     answers: [
       {
         text: "Yes, I have Italian ancestry.",
@@ -32,8 +30,6 @@ const questions = [
     kicker: "REGIONAL IDENTITY",
     question:
       "If you have Italian heritage, which region of Italy is your family connected to?",
-    context:
-      "Italy's regional cuisines are known for their distinctive ingredients, cooking techniques, and food traditions. Select the region that best represents your family background.",
     answers: [
       {
         text: "Northern Italy (Lombardy, Veneto, Piedmont, etc.)",
@@ -62,8 +58,6 @@ const questions = [
     kicker: "CULINARY PREFERENCES",
     question:
       "Which flavors or ingredients do you most associate with Italian cuisine?",
-    context:
-      "Italian food traditions vary across regions, with ingredients and flavor combinations reflecting local agriculture, geography, and culinary history.",
     answers: [
       {
         text: "Tomatoes, basil, garlic, and rich tomato sauces",
@@ -88,8 +82,6 @@ const questions = [
     kicker: "FOOD TRADITIONS",
     question:
       "How have Italian food traditions influenced your family meals or eating habits?",
-    context:
-      "Food is an important way cultural traditions are shared across generations. Consider how Italian cuisine has influenced your personal experiences with food.",
     answers: [
       {
         text: "Homemade pasta and traditional family recipes are common.",
@@ -114,8 +106,6 @@ const questions = [
     kicker: "CHICAGO FOOD CULTURE",
     question:
       "What most influences your interest in Chicago's Italian-American food scene?",
-    context:
-      "Chicago's food identity has been shaped by immigration, neighborhood communities, local restaurants, and changing American tastes.",
     answers: [
       {
         text: "Family traditions and cultural heritage",
@@ -140,8 +130,6 @@ const questions = [
     kicker: "CULTURAL ADAPTATION",
     question:
       "How do you think Italian cuisine has evolved through its influence on Chicago's food culture?",
-    context:
-      "As Italian immigrants brought their culinary traditions to the United States, recipes and ingredients evolved through new environments, available resources, and American influences.",
     answers: [
       {
         text: "Traditional Italian recipes and cooking techniques have been preserved.",
