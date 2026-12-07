@@ -1,206 +1,402 @@
-/*
-  FROM ITALY TO CHICAGO — editable dish personality quiz
-  ------------------------------------------------------
-  Each question has FOUR answer choices. The choices are intentionally indirect:
-  they reveal a preference or personality trait without naming or describing a dish.
-  Edit the QUESTIONS array to change the prompts and choices.
-  Each answer's result must be: italianBeef, deepDish, or chickenVesuvio.
-*/
 
-const QUESTIONS = [
+const questions = [
   {
-    question: "Your ideal day in Chicago suddenly opens up. What’s your move?",
+    kicker: "CULTURAL BACKGROUND",
+    question: "Do you have Italian heritage?",
+    context:
+      "Italian immigration helped shape the food traditions and cultural identity of communities throughout Chicago. We want to understand the cultural connections represented by participants.",
     answers: [
-      { text: "Find a lively neighborhood and see where the afternoon takes me.", result: "italianBeef" },
-      { text: "Make a plan with friends and turn it into an event.", result: "deepDish" },
-      { text: "Take the scenic route and enjoy the little details.", result: "chickenVesuvio" },
-      { text: "Keep it spontaneous, but make sure there’s time to unwind.", result: "italianBeef" }
+      {
+        text: "Yes, I have Italian ancestry.",
+        scores: { beef: 0, pizza: 0, vesuvio: 0 }
+      },
+      {
+        text: "Yes, I have Italian ancestry from multiple regions.",
+        scores: { beef: 0, pizza: 0, vesuvio: 0 }
+      },
+      {
+        text: "No, but I have connections to Italian culture.",
+        scores: { beef: 0, pizza: 0, vesuvio: 0 }
+      },
+      {
+        text: "No, I do not have Italian heritage.",
+        scores: { beef: 0, pizza: 0, vesuvio: 0 }
+      },
+      {
+        text: "I'm not sure.",
+        scores: { beef: 0, pizza: 0, vesuvio: 0 }
+      }
     ]
   },
+
   {
-    question: "When you’re part of a group, which role feels most natural?",
+    kicker: "REGIONAL IDENTITY",
+    question:
+      "If you have Italian heritage, which region of Italy is your family connected to?",
+    context:
+      "Italy's regional cuisines are known for their distinctive ingredients, cooking techniques, and food traditions. Select the region that best represents your family background.",
     answers: [
-      { text: "The energetic one who gets everyone out the door.", result: "italianBeef" },
-      { text: "The planner who brings everyone together.", result: "deepDish" },
-      { text: "The thoughtful one who notices what everyone needs.", result: "chickenVesuvio" },
-      { text: "The easygoing one who makes any plan more fun.", result: "italianBeef" }
+      {
+        text: "Northern Italy (Lombardy, Veneto, Piedmont, etc.)",
+        scores: { beef: 0, pizza: 0, vesuvio: 0 }
+      },
+      {
+        text: "Central Italy (Tuscany, Lazio, Umbria, etc.)",
+        scores: { beef: 0, pizza: 0, vesuvio: 0 }
+      },
+      {
+        text: "Southern Italy (Campania, Calabria, Sicily, etc.)",
+        scores: { beef: 0, pizza: 0, vesuvio: 0 }
+      },
+      {
+        text: "Multiple regions of Italy",
+        scores: { beef: 0, pizza: 0, vesuvio: 0 }
+      },
+      {
+        text: "I'm not sure / Not applicable",
+        scores: { beef: 0, pizza: 0, vesuvio: 0 }
+      }
     ]
   },
+
   {
-    question: "Choose the kind of atmosphere you’re most drawn to.",
+    kicker: "CULINARY PREFERENCES",
+    question:
+      "Which flavors or ingredients do you most associate with Italian cuisine?",
+    context:
+      "Italian food traditions vary across regions, with ingredients and flavor combinations reflecting local agriculture, geography, and culinary history.",
     answers: [
-      { text: "A bustling spot with plenty happening around me.", result: "italianBeef" },
-      { text: "A cozy place where everyone can settle in together.", result: "deepDish" },
-      { text: "Somewhere warm, welcoming, and full of character.", result: "chickenVesuvio" },
-      { text: "A classic neighborhood favorite that feels like a tradition.", result: "chickenVesuvio" }
+      {
+        text: "Tomatoes, basil, garlic, and rich tomato sauces",
+        scores: { beef: 2, pizza: 3, vesuvio: 0 }
+      },
+      {
+        text: "Olive oil, fresh herbs, and Mediterranean vegetables",
+        scores: { beef: 0, pizza: 0, vesuvio: 3 }
+      },
+      {
+        text: "Rich cheeses, creamy sauces, and baked dishes",
+        scores: { beef: 0, pizza: 3, vesuvio: 1 }
+      },
+      {
+        text: "Roasted meats, savory herbs, and garlic",
+        scores: { beef: 3, pizza: 0, vesuvio: 3 }
+      }
     ]
   },
+
   {
-    question: "A friend asks you to help make a celebration memorable. What do you contribute?",
+    kicker: "FOOD TRADITIONS",
+    question:
+      "How have Italian food traditions influenced your family meals or eating habits?",
+    context:
+      "Food is an important way cultural traditions are shared across generations. Consider how Italian cuisine has influenced your personal experiences with food.",
     answers: [
-      { text: "A bold idea that gets everyone talking.", result: "italianBeef" },
-      { text: "A centerpiece that makes the occasion feel extra special.", result: "deepDish" },
-      { text: "Small thoughtful touches that make everyone feel included.", result: "chickenVesuvio" },
-      { text: "A relaxed attitude that keeps the whole day effortless.", result: "deepDish" }
+      {
+        text: "Homemade pasta and traditional family recipes are common.",
+        scores: { beef: 0, pizza: 0, vesuvio: 3 }
+      },
+      {
+        text: "Family gatherings often revolve around shared meals and Italian dishes.",
+        scores: { beef: 1, pizza: 2, vesuvio: 2 }
+      },
+      {
+        text: "I frequently enjoy Italian-American restaurants and familiar dishes.",
+        scores: { beef: 3, pizza: 2, vesuvio: 1 }
+      },
+      {
+        text: "I enjoy Italian food, but it is not a major part of my traditions.",
+        scores: { beef: 1, pizza: 2, vesuvio: 1 }
+      }
     ]
   },
+
   {
-    question: "What’s your approach when trying something new?",
+    kicker: "CHICAGO FOOD CULTURE",
+    question:
+      "What most influences your interest in Chicago's Italian-American food scene?",
+    context:
+      "Chicago's food identity has been shaped by immigration, neighborhood communities, local restaurants, and changing American tastes.",
     answers: [
-      { text: "Jump right in. I’ll figure it out as I go.", result: "italianBeef" },
-      { text: "Take my time and enjoy the whole experience.", result: "deepDish" },
-      { text: "Look for something familiar with an unexpected twist.", result: "chickenVesuvio" },
-      { text: "Ask around, gather opinions, then trust my gut.", result: "chickenVesuvio" }
+      {
+        text: "Family traditions and cultural heritage",
+        scores: { beef: 0, pizza: 0, vesuvio: 3 }
+      },
+      {
+        text: "Chicago's immigrant history and neighborhood food traditions",
+        scores: { beef: 3, pizza: 1, vesuvio: 1 }
+      },
+      {
+        text: "Local restaurants and recommendations from others",
+        scores: { beef: 2, pizza: 2, vesuvio: 1 }
+      },
+      {
+        text: "Social media, food trends, and popular Chicago dishes",
+        scores: { beef: 1, pizza: 3, vesuvio: 0 }
+      }
     ]
   },
+
   {
-    question: "At the end of a busy week, what sounds like the best reset?",
+    kicker: "CULTURAL ADAPTATION",
+    question:
+      "How do you think Italian cuisine has evolved through its influence on Chicago's food culture?",
+    context:
+      "As Italian immigrants brought their culinary traditions to the United States, recipes and ingredients evolved through new environments, available resources, and American influences.",
     answers: [
-      { text: "A spontaneous outing and a story to tell afterward.", result: "italianBeef" },
-      { text: "A night in with good company and no need to rush.", result: "deepDish" },
-      { text: "A familiar routine with a few details that make it special.", result: "chickenVesuvio" },
-      { text: "A little adventure followed by a comfortable landing.", result: "deepDish" }
+      {
+        text: "Traditional Italian recipes and cooking techniques have been preserved.",
+        scores: { beef: 0, pizza: 0, vesuvio: 3 }
+      },
+      {
+        text: "Italian dishes have been adapted to reflect American tastes.",
+        scores: { beef: 2, pizza: 3, vesuvio: 0 }
+      },
+      {
+        text: "New dishes have emerged by combining Italian traditions with local influences.",
+        scores: { beef: 3, pizza: 3, vesuvio: 1 }
+      },
+      {
+        text: "A combination of traditional cooking and cultural adaptation.",
+        scores: { beef: 2, pizza: 2, vesuvio: 2 }
+      }
     ]
   }
 ];
 
-const RESULT_CONTENT = {
-  italianBeef: {
-    title: "You’re Italian Beef!",
-    copy: "You’re bold, adaptable, and full of personality. You bring energy wherever you go, appreciate a little spontaneity, and know how to make an ordinary day memorable. You’re unmistakably Chicago: confident, spirited, and always up for the next adventure.",
-    note: "Your Chicago dish match is Italian Beef: a local classic with plenty of character."
+
+// DISH RESULTS
+
+const results = {
+  beef: {
+    title: "You're Chicago Italian Beef!",
+    copy:
+      "Your food story reflects the influence of cultural adaptation and Chicago's distinctive neighborhood food traditions. Italian beef represents how immigrant communities helped shape a culinary identity that became uniquely Chicagoan.",
+    note:
+      "THE CULTURAL CONNECTION: Italian beef reflects the evolution of Italian-inspired cooking through Chicago's local food culture, including its iconic combination of thinly sliced beef, bread, and giardiniera."
   },
-  deepDish: {
-    title: "You’re Deep-Dish Pizza!",
-    copy: "You’re generous, social, and love making moments feel like an occasion. You believe the best experiences are worth slowing down for, especially when they’re shared with people you care about. You have a big presence and an even bigger heart.",
-    note: "Your Chicago dish match is Deep-Dish Pizza: a memorable centerpiece made for gathering."
+
+  pizza: {
+    title: "You're Chicago Deep-Dish Pizza!",
+    copy:
+      "Your food story reflects creativity, adaptation, and the evolution of Italian-inspired cuisine in America. Deep-dish pizza represents how culinary traditions can transform into something entirely recognizable to a new community.",
+    note:
+      "THE CULTURAL CONNECTION: Deep-dish pizza became one of Chicago's most recognizable dishes, demonstrating how Italian-inspired food traditions developed their own American identity."
   },
-  chickenVesuvio: {
-    title: "You’re Chicken Vesuvio!",
-    copy: "You’re thoughtful, welcoming, and effortlessly classic. You notice the details, value meaningful traditions, and bring a little something special to everything you do. You may not need to be the loudest person in the room to leave a lasting impression.",
-    note: "Your Chicago dish match is Chicken Vesuvio: a timeless favorite with understated flair."
+
+  vesuvio: {
+    title: "You're Chicken Vesuvio!",
+    copy:
+      "Your food story reflects an appreciation for traditional culinary influences, shared meals, and Mediterranean-inspired ingredients. Chicken Vesuvio connects Chicago's Italian-American restaurant culture with flavors and techniques associated with Italian cooking.",
+    note:
+      "THE CULTURAL CONNECTION: Chicken Vesuvio is a classic Chicago Italian-American restaurant dish, combining chicken, potatoes, garlic, herbs, and white wine."
   }
 };
 
-const answersByQuestion = new Array(QUESTIONS.length).fill(null);
-let currentQuestion = 0;
+
+// QUIZ ELEMENTS
 
 const questionCount = document.getElementById("question-count");
-const progressFill = document.getElementById("progress-fill");
-const progressTrack = document.querySelector(".progress-track");
-const questionCard = document.getElementById("question-card");
-const questionKicker = document.getElementById("question-kicker");
 const questionHeading = document.getElementById("question-heading");
+const questionKicker = document.getElementById("question-kicker");
 const questionContext = document.getElementById("question-context");
 const answerGrid = document.getElementById("answer-grid");
-const backButton = document.getElementById("back-button");
+
 const nextButton = document.getElementById("next-button");
+const backButton = document.getElementById("back-button");
+const restartButton = document.getElementById("restart-button");
+
+const progressFill = document.getElementById("progress-fill");
+const progressBar = document.getElementById("progress-bar");
+
+const questionCard = document.getElementById("question-card");
 const resultCard = document.getElementById("result-card");
 
-function renderQuestion() {
-  const item = QUESTIONS[currentQuestion];
-  const selected = answersByQuestion[currentQuestion];
+const resultTitle = document.getElementById("result-title");
+const resultCopy = document.getElementById("result-copy");
+const resultNote = document.getElementById("result-note");
 
-  questionCount.textContent = `Question ${currentQuestion + 1} of ${QUESTIONS.length}`;
-  questionKicker.textContent = `QUESTION ${currentQuestion + 1}`;
-  questionHeading.textContent = item.question;
-  questionContext.textContent = item.context || "";
-  progressFill.style.width = `${((currentQuestion + 1) / QUESTIONS.length) * 100}%`;
-  progressTrack.setAttribute("aria-valuenow", String(currentQuestion + 1));
+const selectionHint = document.getElementById("selection-hint");
+
+
+// QUIZ STATE
+
+let currentQuestion = 0;
+let selectedAnswers = new Array(questions.length).fill(null);
+
+
+// DISPLAY QUESTION
+
+function displayQuestion() {
+  const question = questions[currentQuestion];
+
+  questionCount.textContent =
+    `Question ${currentQuestion + 1} of ${questions.length}`;
+
+  questionKicker.textContent =
+    `QUESTION ${currentQuestion + 1} · ${question.kicker}`;
+
+  questionHeading.textContent = question.question;
+  questionContext.textContent = question.context;
 
   answerGrid.innerHTML = "";
-  item.answers.forEach((answer, index) => {
-    const label = document.createElement("label");
-    label.className = "answer-option";
-    if (selected === index) label.classList.add("selected");
 
-    const radio = document.createElement("input");
-    radio.type = "radio";
-    radio.name = `question-${currentQuestion}`;
-    radio.value = String(index);
-    radio.checked = selected === index;
-    radio.addEventListener("change", () => {
-      answersByQuestion[currentQuestion] = index;
-      renderQuestion();
+  question.answers.forEach((answer, index) => {
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = "answer-option";
+    button.textContent = answer.text;
+
+    button.setAttribute("aria-pressed", "false");
+
+    if (selectedAnswers[currentQuestion] === index) {
+      button.classList.add("selected");
+      button.setAttribute("aria-pressed", "true");
+    }
+
+    button.addEventListener("click", () => {
+      selectedAnswers[currentQuestion] = index;
+
+      document.querySelectorAll(".answer-option").forEach(option => {
+        option.classList.remove("selected");
+        option.setAttribute("aria-pressed", "false");
+      });
+
+      button.classList.add("selected");
+      button.setAttribute("aria-pressed", "true");
+
+      nextButton.disabled = false;
+
+      selectionHint.textContent =
+        "Answer selected! Continue when you're ready.";
     });
 
-    const marker = document.createElement("span");
-    marker.className = "radio-mark";
-    marker.setAttribute("aria-hidden", "true");
-
-    const text = document.createElement("span");
-    text.className = "answer-text";
-    text.textContent = answer.text;
-
-    label.append(radio, marker, text);
-    answerGrid.appendChild(label);
+    answerGrid.appendChild(button);
   });
 
   backButton.disabled = currentQuestion === 0;
-  nextButton.disabled = selected === null;
-  nextButton.textContent = currentQuestion === QUESTIONS.length - 1 ? "Reveal my dish →" : "Next →";
-  selectionHint.textContent = selected === null ? "Choose an answer to continue." : "Answer selected.";
+
+  nextButton.disabled =
+    selectedAnswers[currentQuestion] === null;
+
+  nextButton.textContent =
+    currentQuestion === questions.length - 1
+      ? "See My Results →"
+      : "Next →";
+
+  const progress = ((currentQuestion + 1) / questions.length) * 100;
+
+  progressFill.style.width = `${progress}%`;
+
+  progressBar.setAttribute(
+    "aria-valuenow",
+    currentQuestion + 1
+  );
+
+  selectionHint.textContent =
+    selectedAnswers[currentQuestion] === null
+      ? "Select the answer that best reflects your experience."
+      : "Answer selected! Continue when you're ready.";
 }
 
-function showResults() {
-  const totals = { italianBeef: 0, deepDish: 0, chickenVesuvio: 0 };
-  answersByQuestion.forEach((answerIndex, questionIndex) => {
-    if (answerIndex !== null) {
-      const resultKey = QUESTIONS[questionIndex].answers[answerIndex].result;
-      totals[resultKey] += 1;
-    }
+
+// CALCULATE RESULTS
+
+function calculateResult() {
+  const scores = {
+    beef: 0,
+    pizza: 0,
+    vesuvio: 0
+  };
+
+  selectedAnswers.forEach((answerIndex, questionIndex) => {
+    const answer = questions[questionIndex].answers[answerIndex];
+
+    scores.beef += answer.scores.beef;
+    scores.pizza += answer.scores.pizza;
+    scores.vesuvio += answer.scores.vesuvio;
   });
 
-  // Resolve a tie using the user's most recent answer among the tied outcomes.
-  const highestScore = Math.max(...Object.values(totals));
-  const tiedResults = Object.keys(totals).filter(key => totals[key] === highestScore);
-  let winningDish = tiedResults[0];
-  for (let i = answersByQuestion.length - 1; i >= 0; i--) {
-    const answerIndex = answersByQuestion[i];
-    if (answerIndex !== null) {
-      const candidate = QUESTIONS[i].answers[answerIndex].result;
-      if (tiedResults.includes(candidate)) {
-        winningDish = candidate;
-        break;
-      }
-    }
-  }
+  const highestScore = Math.max(
+    scores.beef,
+    scores.pizza,
+    scores.vesuvio
+  );
 
-  const result = RESULT_CONTENT[winningDish];
-  document.getElementById("result-title").textContent = result.title;
-  document.getElementById("result-copy").textContent = result.copy;
-  document.getElementById("result-note").textContent = result.note;
+  const tiedResults = Object.keys(scores).filter(
+    dish => scores[dish] === highestScore
+  );
+
+  // Randomly select between tied results.
+  const winningDish =
+    tiedResults[Math.floor(Math.random() * tiedResults.length)];
+
+  return results[winningDish];
+}
+
+
+// DISPLAY RESULTS
+
+function displayResults() {
+  const result = calculateResult();
 
   questionCard.hidden = true;
   resultCard.hidden = false;
-  questionCount.textContent = "Dish revealed!";
+
+  resultTitle.textContent = result.title;
+  resultCopy.textContent = result.copy;
+  resultNote.textContent = result.note;
+
   progressFill.style.width = "100%";
-  progressTrack.setAttribute("aria-valuenow", String(QUESTIONS.length));
+  progressBar.setAttribute("aria-valuenow", questions.length);
 }
+
+
+// NEXT BUTTON
+
+nextButton.addEventListener("click", () => {
+  if (selectedAnswers[currentQuestion] === null) {
+    return;
+  }
+
+  if (currentQuestion < questions.length - 1) {
+    currentQuestion++;
+    displayQuestion();
+  } else {
+    displayResults();
+  }
+});
+
+
+// BACK BUTTON
 
 backButton.addEventListener("click", () => {
   if (currentQuestion > 0) {
-    currentQuestion -= 1;
-    renderQuestion();
+    currentQuestion--;
+    displayQuestion();
   }
 });
 
-nextButton.addEventListener("click", () => {
-  if (answersByQuestion[currentQuestion] === null) return;
-  if (currentQuestion < QUESTIONS.length - 1) {
-    currentQuestion += 1;
-    renderQuestion();
-  } else {
-    showResults();
-  }
-});
 
-document.getElementById("restart-button").addEventListener("click", () => {
-  answersByQuestion.fill(null);
+// RESTART BUTTON
+
+restartButton.addEventListener("click", () => {
   currentQuestion = 0;
+  selectedAnswers = new Array(questions.length).fill(null);
+
   resultCard.hidden = true;
   questionCard.hidden = false;
-  renderQuestion();
+
+  displayQuestion();
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
 });
 
-renderQuestion();
+
+// START QUIZ
+
+displayQuestion();
