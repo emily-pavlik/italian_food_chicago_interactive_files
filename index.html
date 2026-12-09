@@ -2,53 +2,78 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Explore how Italian heritage, regional traditions, and cultural influences shaped Chicago's Italian-American food identity." />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+  <meta
+    name="description"
+    content="Explore how Italian heritage, regional traditions, and cultural influences shaped Chicago's Italian-American food identity."
+  >
+
+  <title>From Italy to Chicago | Discover Your Food Match</title>
+
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Libre+Baskerville:wght@400;700&display=swap"
+    rel="stylesheet"
+  >
 
-  <link rel="stylesheet" href="styles.css" />
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- JavaScript -->
   <script src="script.js" defer></script>
 </head>
 
 <body>
+
   <main class="page-shell">
+
     <section class="experience" aria-labelledby="question-heading">
 
-      <!-- QUIZ PROGRESS -->
+      <!-- QUIZ HEADER -->
       <div class="progress-meta">
         <span class="eyebrow">EXPLORE YOUR FOOD STORY</span>
-        <span id="question-count" class="question-count">Question 1 of 6</span>
+        <span id="question-count" class="question-count">
+          Question 1 of 6
+        </span>
       </div>
 
+      <!-- PROGRESS BAR -->
       <div
         class="progress-track"
+        id="progress-bar"
         role="progressbar"
         aria-label="Questionnaire progress"
         aria-valuemin="0"
         aria-valuemax="6"
         aria-valuenow="1"
-        id="progress-bar"
       >
         <div class="progress-fill" id="progress-fill"></div>
       </div>
 
-      <!-- QUIZ QUESTIONS -->
+      <!-- QUESTION CARD -->
       <div class="question-card" id="question-card">
-        <p class="question-kicker" id="question-kicker">QUESTION 1</p>
 
-        <h2 id="question-heading">Loading your first question...</h2>
+        <p class="question-kicker" id="question-kicker">
+          QUESTION 1
+        </p>
+
+        <h2 id="question-heading">
+          Loading your first question...
+        </h2>
 
         <p class="question-context" id="question-context"></p>
 
+        <!-- JavaScript inserts answer choices here -->
         <div class="answer-grid" id="answer-grid"></div>
 
         <!-- QUESTION NAVIGATION -->
         <div class="navigation">
+
           <button
             class="nav-button back-button"
             id="back-button"
@@ -66,6 +91,7 @@
           >
             Next →
           </button>
+
         </div>
 
         <p
@@ -73,35 +99,45 @@
           id="selection-hint"
           aria-live="polite"
         ></p>
+
       </div>
 
-      <!-- QUIZ RESULTS -->
+      <!-- RESULT CARD -->
       <section
         class="result-card"
         id="result-card"
         hidden
         aria-live="polite"
       >
-        <p class="question-kicker">YOUR CHICAGO DISH MATCH</p>
 
-        <h2 id="result-title">Your food story</h2>
+        <p class="question-kicker">
+          YOUR CHICAGO DISH MATCH
+        </p>
 
-        <p id="result-copy"></p>
+        <h2 id="result-title">
+          Your food story
+        </h2>
+
+        <p class="result-copy" id="result-copy"></p>
 
         <!-- RESTAURANT RECOMMENDATIONS -->
         <div class="restaurant-section" id="restaurant-section">
+
           <h3 class="restaurant-heading">
             WHERE TO TRY IT IN CHICAGO
           </h3>
 
+          <!-- JavaScript inserts all three restaurant cards here -->
           <div
             class="restaurant-list"
             id="restaurant-list"
           ></div>
+
         </div>
 
-        <!-- RESTART QUIZ -->
+        <!-- RESTART BUTTON -->
         <div class="navigation result-navigation">
+
           <button
             class="nav-button back-button"
             id="restart-button"
@@ -109,7 +145,9 @@
           >
             ↻ Explore Again
           </button>
+
         </div>
+
       </section>
 
     </section>
@@ -122,5 +160,6 @@
     </footer>
 
   </main>
+
 </body>
 </html>
