@@ -73,7 +73,7 @@ const questions = [
 
 const results = {
   beef: {
-    title: "You're Chicago Italian Beef!",
+    title: "You Should Order Chicago Italian Beef!",
     copy:
       "Based on your answers, you should try Chicago Italian Beef! You seem to appreciate bold flavors, local traditions, and the stories behind the food you eat. With tender, seasoned roast beef, savory au jus, and spicy giardiniera, this iconic Chicago sandwich brings together classic Italian-inspired flavors and a distinctly local identity.",
 
@@ -102,7 +102,7 @@ const results = {
   },
 
   pizza: {
-    title: "You're Chicago Deep-Dish Pizza!",
+    title: "You Should Order Chicago Deep-Dish Pizza!",
     copy:
       "Based on your answers, you should try Chicago Deep-Dish Pizza! You seem to appreciate creative meals, comforting flavors, and experiences that bring people together. With its buttery crust, layers of melted cheese, hearty toppings, and rich tomato sauce, this iconic Chicago specialty brings together familiar Italian-inspired flavors and a distinctly local identity.",
 
