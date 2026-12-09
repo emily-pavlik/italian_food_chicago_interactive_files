@@ -1,380 +1,99 @@
-const questions = [
-  {
-    kicker: "CULTURAL BACKGROUND",
-    question: "Do you have Italian heritage?",
-    answers: [
-      {
-        text: "Yes, I have Italian ancestry.",
-        scores: { beef: 0, pizza: 0, vesuvio: 0 }
-      },
-      {
-        text: "No, but I have connections to Italian culture.",
-        scores: { beef: 0, pizza: 0, vesuvio: 0 }
-      },
-      {
-        text: "No, I do not have Italian heritage.",
-        scores: { beef: 0, pizza: 0, vesuvio: 0 }
-      },
-      {
-        text: "I'm not sure.",
-        scores: { beef: 0, pizza: 0, vesuvio: 0 }
-      }
-    ]
-  },
-
-  {
-    kicker: "REGIONAL IDENTITY",
-    question:
-      "If you have Italian heritage, which region of Italy is your family connected to?",
-    answers: [
-      {
-        text: "Northern Italy (Lombardy, Veneto, Piedmont, etc.)",
-        scores: { beef: 0, pizza: 0, vesuvio: 0 }
-      },
-      {
-        text: "Central Italy (Tuscany, Lazio, Umbria, etc.)",
-        scores: { beef: 0, pizza: 0, vesuvio: 0 }
-      },
-      {
-        text: "Southern Italy (Campania, Calabria, Sicily, etc.)",
-        scores: { beef: 0, pizza: 0, vesuvio: 0 }
-      },
-      {
-        text: "Multiple regions of Italy",
-        scores: { beef: 0, pizza: 0, vesuvio: 0 }
-      },
-      {
-        text: "I'm not sure / Not applicable",
-        scores: { beef: 0, pizza: 0, vesuvio: 0 }
-      }
-    ]
-  },
-
-  {
-    kicker: "CULINARY PREFERENCES",
-    question:
-      "Which flavors or ingredients do you most associate with Italian cuisine?",
-    answers: [
-      {
-        text: "Tomatoes, basil, garlic, and rich tomato sauces",
-        scores: { beef: 2, pizza: 3, vesuvio: 0 }
-      },
-      {
-        text: "Olive oil, fresh herbs, and Mediterranean vegetables",
-        scores: { beef: 0, pizza: 0, vesuvio: 3 }
-      },
-      {
-        text: "Rich cheeses, creamy sauces, and baked dishes",
-        scores: { beef: 0, pizza: 3, vesuvio: 1 }
-      },
-      {
-        text: "Roasted meats, savory herbs, and garlic",
-        scores: { beef: 3, pizza: 0, vesuvio: 3 }
-      }
-    ]
-  },
-
-  {
-    kicker: "FOOD TRADITIONS",
-    question:
-      "How have Italian food traditions influenced your family meals or eating habits?",
-    answers: [
-      {
-        text: "Homemade pasta and traditional family recipes are common.",
-        scores: { beef: 0, pizza: 0, vesuvio: 3 }
-      },
-      {
-        text: "Family gatherings often revolve around shared meals and Italian dishes.",
-        scores: { beef: 1, pizza: 2, vesuvio: 2 }
-      },
-      {
-        text: "I frequently enjoy Italian-American restaurants and familiar dishes.",
-        scores: { beef: 3, pizza: 2, vesuvio: 1 }
-      },
-      {
-        text: "I enjoy Italian food, but it is not a major part of my traditions.",
-        scores: { beef: 1, pizza: 2, vesuvio: 1 }
-      }
-    ]
-  },
-
-  {
-    kicker: "CHICAGO FOOD CULTURE",
-    question:
-      "What most influences your interest in Chicago's Italian-American food scene?",
-    answers: [
-      {
-        text: "Family traditions and cultural heritage",
-        scores: { beef: 0, pizza: 0, vesuvio: 3 }
-      },
-      {
-        text: "Chicago's immigrant history and neighborhood food traditions",
-        scores: { beef: 3, pizza: 1, vesuvio: 1 }
-      },
-      {
-        text: "Local restaurants and recommendations from others",
-        scores: { beef: 2, pizza: 2, vesuvio: 1 }
-      },
-      {
-        text: "Social media, food trends, and popular Chicago dishes",
-        scores: { beef: 1, pizza: 3, vesuvio: 0 }
-      }
-    ]
-  },
-
-  {
-    kicker: "CULTURAL ADAPTATION",
-    question:
-      "How do you think Italian cuisine has evolved through its influence on Chicago's food culture?",
-    answers: [
-      {
-        text: "Traditional Italian recipes and cooking techniques have been preserved.",
-        scores: { beef: 0, pizza: 0, vesuvio: 3 }
-      },
-      {
-        text: "Italian dishes have been adapted to reflect American tastes.",
-        scores: { beef: 2, pizza: 3, vesuvio: 0 }
-      },
-      {
-        text: "New dishes have emerged by combining Italian traditions with local influences.",
-        scores: { beef: 3, pizza: 3, vesuvio: 1 }
-      },
-      {
-        text: "A combination of traditional cooking and cultural adaptation.",
-        scores: { beef: 2, pizza: 2, vesuvio: 2 }
-      }
-    ]
-  }
-];
-
-
-// DISH RESULTS
 
 const results = {
   beef: {
     title: "You're Chicago Italian Beef!",
+
     copy:
-      "Your food story reflects the influence of cultural adaptation and Chicago's distinctive neighborhood food traditions. Italian beef represents how immigrant communities helped shape a culinary identity that became uniquely Chicagoan.",
+      "You appreciate bold flavors, local traditions, and food with a story behind it. Chicago Italian beef is the perfect match for your adventurous side. With tender, seasoned roast beef, flavorful au jus, and the option to add spicy giardiniera, this sandwich delivers the kind of iconic Chicago experience worth trying.",
+
     note:
-      "THE CULTURAL CONNECTION: Italian beef reflects the evolution of Italian-inspired cooking through Chicago's local food culture, including its iconic combination of thinly sliced beef, bread, and giardiniera."
+      "THE CULTURAL CONNECTION: Italian beef reflects the influence of Chicago's Italian-American immigrant communities, transforming traditional meat preparations into one of the city's most recognizable sandwiches.",
+
+    restaurants: [
+      {
+        name: "Al's #1 Italian Beef",
+        location: "Little Italy",
+        address: "1079 W Taylor St",
+        reason:
+          "Visit the original Taylor Street location for a classic Italian beef. Try it dipped with hot giardiniera."
+      },
+      {
+        name: "Mr. Beef",
+        location: "River North",
+        address: "666 N Orleans St",
+        reason:
+          "A no-frills Chicago sandwich institution known for its classic Italian beef."
+      },
+      {
+        name: "Luke's Italian Beef",
+        location: "The Loop",
+        reason:
+          "A Chicago sandwich spot specializing in Italian beef, Italian sausage, and classic Chicago-style sandwiches."
+      }
+    ]
   },
 
   pizza: {
     title: "You're Chicago Deep-Dish Pizza!",
+
     copy:
-      "Your food story reflects creativity, adaptation, and the evolution of Italian-inspired cuisine in America. Deep-dish pizza represents how culinary traditions can transform into something entirely recognizable to a new community.",
+      "You value creativity, comfort, and experiences that bring people together. Chicago deep-dish pizza is right up your alley. With its buttery crust, layers of melted cheese, hearty toppings, and rich tomato sauce, this iconic pie turns an ordinary meal into a memorable Chicago food experience.",
+
     note:
-      "THE CULTURAL CONNECTION: Deep-dish pizza became one of Chicago's most recognizable dishes, demonstrating how Italian-inspired food traditions developed their own American identity."
+      "THE CULTURAL CONNECTION: First introduced in Chicago in 1943, deep-dish pizza demonstrates how Italian-inspired food traditions evolved into something uniquely American and distinctly Chicagoan.",
+
+    restaurants: [
+      {
+        name: "Pizzeria Uno",
+        location: "River North",
+        address: "29 E Ohio St",
+        reason:
+          "Visit the restaurant widely credited with introducing Chicago-style deep-dish pizza."
+      },
+      {
+        name: "Pequod's Pizza",
+        location: "Lincoln Park",
+        address: "2207 N Clybourn Ave",
+        reason:
+          "Known for its pan-style pizza and signature caramelized cheese crust."
+      },
+      {
+        name: "Lou Malnati's",
+        location: "Chicago",
+        reason:
+          "A Chicago deep-dish staple known for its buttery crust and traditional pizza."
+      }
+    ]
   },
 
   vesuvio: {
-    title: "You're Chicken Vesuvio!",
+    title: "You Should Order Chicken Vesuvio!",
+
     copy:
-      "Your food story reflects an appreciation for traditional culinary influences, shared meals, and Mediterranean-inspired ingredients. Chicken Vesuvio connects Chicago's Italian-American restaurant culture with flavors and techniques associated with Italian cooking.",
+      "Based on your answers, you should try Chicken Vesuvio! You seem to appreciate comforting meals, familiar ingredients, and the traditions behind the food you eat. With roasted chicken, golden potatoes, garlic, herbs, and white wine, this hearty Chicago specialty brings together classic Italian-inspired flavors and a distinctly local identity.",
+
     note:
-      "THE CULTURAL CONNECTION: Chicken Vesuvio is a classic Chicago Italian-American restaurant dish, combining chicken, potatoes, garlic, herbs, and white wine."
+      "YOUR CHICAGO FOOD STOPS: If Chicken Vesuvio sounds like your kind of meal, check out these three Chicago restaurants known for serving this Italian-American specialty. La Scarola, Via Carducci La Sorella, and The Village are all worth adding to your food list!",
+
+    restaurants: [
+      {
+        name: "La Scarola",
+        location: "West Town",
+        reason:
+          "Known for its Chicken Vesuvio with chicken, potatoes, garlic, white wine, and peas."
+      },
+      {
+        name: "Via Carducci La Sorella",
+        location: "West Town",
+        reason:
+          "Offers Pollo Vesuvio with roasted potatoes, peas, garlic, and rosemary."
+      },
+      {
+        name: "The Village",
+        location: "River North",
+        reason:
+          "A historic Italian-American restaurant serving traditional dishes, including Chicken Vesuvio."
+      }
+    ]
   }
 };
-
-
-// QUIZ ELEMENTS
-
-const questionCount = document.getElementById("question-count");
-const questionHeading = document.getElementById("question-heading");
-const questionKicker = document.getElementById("question-kicker");
-const questionContext = document.getElementById("question-context");
-const answerGrid = document.getElementById("answer-grid");
-
-const nextButton = document.getElementById("next-button");
-const backButton = document.getElementById("back-button");
-const restartButton = document.getElementById("restart-button");
-
-const progressFill = document.getElementById("progress-fill");
-const progressBar = document.getElementById("progress-bar");
-
-const questionCard = document.getElementById("question-card");
-const resultCard = document.getElementById("result-card");
-
-const resultTitle = document.getElementById("result-title");
-const resultCopy = document.getElementById("result-copy");
-const resultNote = document.getElementById("result-note");
-
-const selectionHint = document.getElementById("selection-hint");
-
-
-// QUIZ STATE
-
-let currentQuestion = 0;
-let selectedAnswers = new Array(questions.length).fill(null);
-
-
-// DISPLAY QUESTION
-
-function displayQuestion() {
-  const question = questions[currentQuestion];
-
-  questionCount.textContent =
-    `Question ${currentQuestion + 1} of ${questions.length}`;
-
-  questionKicker.textContent =
-    `QUESTION ${currentQuestion + 1} · ${question.kicker}`;
-
-  questionHeading.textContent = question.question;
-  questionContext.textContent = question.context;
-
-  answerGrid.innerHTML = "";
-
-  question.answers.forEach((answer, index) => {
-    const button = document.createElement("button");
-
-    button.type = "button";
-    button.className = "answer-option";
-    button.textContent = answer.text;
-
-    button.setAttribute("aria-pressed", "false");
-
-    if (selectedAnswers[currentQuestion] === index) {
-      button.classList.add("selected");
-      button.setAttribute("aria-pressed", "true");
-    }
-
-    button.addEventListener("click", () => {
-      selectedAnswers[currentQuestion] = index;
-
-      document.querySelectorAll(".answer-option").forEach(option => {
-        option.classList.remove("selected");
-        option.setAttribute("aria-pressed", "false");
-      });
-
-      button.classList.add("selected");
-      button.setAttribute("aria-pressed", "true");
-
-      nextButton.disabled = false;
-
-      selectionHint.textContent =
-        "Answer selected! Continue when you're ready.";
-    });
-
-    answerGrid.appendChild(button);
-  });
-
-  backButton.disabled = currentQuestion === 0;
-
-  nextButton.disabled =
-    selectedAnswers[currentQuestion] === null;
-
-  nextButton.textContent =
-    currentQuestion === questions.length - 1
-      ? "See My Results →"
-      : "Next →";
-
-  const progress = ((currentQuestion + 1) / questions.length) * 100;
-
-  progressFill.style.width = `${progress}%`;
-
-  progressBar.setAttribute(
-    "aria-valuenow",
-    currentQuestion + 1
-  );
-}
-
-
-// CALCULATE RESULTS
-
-function calculateResult() {
-  const scores = {
-    beef: 0,
-    pizza: 0,
-    vesuvio: 0
-  };
-
-  selectedAnswers.forEach((answerIndex, questionIndex) => {
-    const answer = questions[questionIndex].answers[answerIndex];
-
-    scores.beef += answer.scores.beef;
-    scores.pizza += answer.scores.pizza;
-    scores.vesuvio += answer.scores.vesuvio;
-  });
-
-  const highestScore = Math.max(
-    scores.beef,
-    scores.pizza,
-    scores.vesuvio
-  );
-
-  const tiedResults = Object.keys(scores).filter(
-    dish => scores[dish] === highestScore
-  );
-
-  // Randomly select between tied results.
-  const winningDish =
-    tiedResults[Math.floor(Math.random() * tiedResults.length)];
-
-  return results[winningDish];
-}
-
-
-// DISPLAY RESULTS
-
-function displayResults() {
-  const result = calculateResult();
-
-  questionCard.hidden = true;
-  resultCard.hidden = false;
-
-  resultTitle.textContent = result.title;
-  resultCopy.textContent = result.copy;
-  resultNote.textContent = result.note;
-
-  progressFill.style.width = "100%";
-  progressBar.setAttribute("aria-valuenow", questions.length);
-}
-
-
-// NEXT BUTTON
-
-nextButton.addEventListener("click", () => {
-  if (selectedAnswers[currentQuestion] === null) {
-    return;
-  }
-
-  if (currentQuestion < questions.length - 1) {
-    currentQuestion++;
-    displayQuestion();
-  } else {
-    displayResults();
-  }
-});
-
-
-// BACK BUTTON
-
-backButton.addEventListener("click", () => {
-  if (currentQuestion > 0) {
-    currentQuestion--;
-    displayQuestion();
-  }
-});
-
-
-// RESTART BUTTON
-
-restartButton.addEventListener("click", () => {
-  currentQuestion = 0;
-  selectedAnswers = new Array(questions.length).fill(null);
-
-  resultCard.hidden = true;
-  questionCard.hidden = false;
-
-  displayQuestion();
-
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
-});
-
-
-// START QUIZ
-
-displayQuestion();
