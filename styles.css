@@ -1,4 +1,5 @@
-/* Color and typography controls: edit these variables to restyle the whole experience. */
+
+/* COLOR AND TYPOGRAPHY CONTROLS */
 :root {
   --blue: #aec7dc;
   --blue-deep: #24384d;
@@ -13,19 +14,25 @@
   --body-font: "Libre Baskerville", Georgia, serif;
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
-html { min-height: 100%; }
+html {
+  min-height: 100%;
+}
 
 body {
   margin: 0;
   min-height: 100vh;
   background: var(--blue);
   color: var(--blue-deep);
-  font-family: 'Libre Baskerville', Georgia, serif;
+  font-family: var(--body-font);
 }
 
-button, input { font: inherit; }
+button, input {
+  font: inherit;
+}
 
 .page-shell {
   width: min(100% - 40px, 1120px);
@@ -33,36 +40,40 @@ button, input { font: inherit; }
   padding: 38px 0 24px;
 }
 
+/* INTRODUCTION */
+
 .intro {
   max-width: 970px;
   margin: 0 auto 76px;
   text-align: center;
 }
 
-.eyebrow, .question-kicker, .page-footer {
+.eyebrow,
+.question-kicker,
+.page-footer {
   letter-spacing: 0.12em;
   text-transform: uppercase;
   font-size: 0.72rem;
   font-weight: 700;
-  font-family: 'Arial', Helvetica, sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
 }
 
 .intro .eyebrow {
   margin: 0 0 12px;
   color: var(--gold-dark);
-  font-family: 'Arial', Helvetica, sans-serif;
 }
 
-h1, h2 {
-  font-family: 'Georgia', serif;
+h1,
+h2,
+h3 {
+  font-family: Georgia, serif;
   font-weight: 400;
 }
 
 h1 {
   margin: 0 auto 16px;
   max-width: 1050px;
-  font-size: clamp(100px);
-  white-space: nowrap;
+  font-size: clamp(2.5rem, 7vw, 6rem);
   line-height: 1.04;
   letter-spacing: -0.025em;
 }
@@ -74,6 +85,8 @@ h1 {
   line-height: 1.85;
   color: #354b61;
 }
+
+/* QUESTIONNAIRE */
 
 .experience {
   width: min(100%, 850px);
@@ -112,7 +125,10 @@ h1 {
   transition: width 220ms ease;
 }
 
-.question-card, .result-card {
+/* QUESTION AND RESULT CARDS */
+
+.question-card,
+.result-card {
   padding: 42px 44px 34px;
   border-radius: 30px;
   background: var(--cream);
@@ -122,7 +138,6 @@ h1 {
 .question-kicker {
   margin: 0 0 17px;
   color: var(--gold-dark);
-  font-family: 'Arial', Helvetica, sans-serif;
 }
 
 h2 {
@@ -137,6 +152,8 @@ h2 {
   font-size: 0.82rem;
   line-height: 1.7;
 }
+
+/* ANSWER OPTIONS */
 
 .answer-grid {
   display: grid;
@@ -156,7 +173,8 @@ h2 {
   color: var(--blue-deep);
   line-height: 1.6;
   font-size: 0.83rem;
-  transition: background 160ms ease, border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+  transition: background 160ms ease, border-color 160ms ease,
+    transform 160ms ease, box-shadow 160ms ease;
 }
 
 .answer-option:hover {
@@ -204,7 +222,11 @@ h2 {
   outline-offset: 3px;
 }
 
-.answer-text { flex: 1; }
+.answer-text {
+  flex: 1;
+}
+
+/* NAVIGATION */
 
 .navigation {
   display: flex;
@@ -224,7 +246,8 @@ h2 {
   font-size: 0.82rem;
   font-weight: 700;
   cursor: pointer;
-  transition: background 160ms ease, transform 160ms ease, opacity 160ms ease;
+  transition: background 160ms ease, transform 160ms ease,
+    opacity 160ms ease;
 }
 
 .nav-button:hover:not(:disabled) {
@@ -237,15 +260,28 @@ h2 {
   cursor: not-allowed;
 }
 
-.back-button { border-color: #c9c4b9; }
+.back-button {
+  border-color: #c9c4b9;
+}
 
-.result-card { padding: 48px; }
-.result-card h2 { margin-bottom: 17px; }
+/* RESULTS */
+
+.result-card {
+  padding: 48px;
+}
+
+.result-card h2 {
+  margin-bottom: 17px;
+}
+
 .result-card > p:not(.question-kicker) {
   font-size: 0.9rem;
   line-height: 1.9;
   color: #4d5c6b;
 }
+
+/* RESULT NOTE / CULTURAL CONNECTION */
+
 .result-note {
   margin-top: 24px;
   padding: 19px 21px;
@@ -254,7 +290,88 @@ h2 {
   font-size: 0.8rem;
   line-height: 1.8;
 }
-.result-navigation { justify-content: flex-start; }
+
+.result-navigation {
+  justify-content: flex-start;
+}
+
+/* RESTAURANT RECOMMENDATIONS */
+
+.restaurant-section {
+  margin-top: 38px;
+}
+
+.restaurant-heading {
+  margin: 0 0 19px;
+  padding-bottom: 13px;
+  border-bottom: 1px solid rgba(128, 101, 46, 0.35);
+  color: var(--gold-dark);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.restaurant-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.restaurant-card {
+  padding: 21px 23px;
+  border: 1px solid rgba(128, 101, 46, 0.35);
+  border-radius: 19px;
+  background: rgba(255, 253, 248, 0.58);
+  transition: background 160ms ease, transform 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.restaurant-card:hover {
+  background: rgba(255, 253, 248, 0.9);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(38, 55, 73, 0.07);
+}
+
+.restaurant-card h4 {
+  margin: 0 0 6px;
+  color: var(--blue-deep);
+  font-family: Georgia, serif;
+  font-size: 1.18rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.restaurant-location {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--gold-dark);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.69rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.restaurant-description {
+  margin: 0;
+  color: #596777;
+  font-size: 0.78rem;
+  line-height: 1.8;
+}
+
+/* OPTIONAL RESULT SUBTITLE */
+
+.result-subtitle {
+  margin: 8px 0 16px;
+  color: var(--gold-dark);
+  font-family: var(--display-font);
+  font-size: 1.15rem;
+  font-style: italic;
+}
+
+/* FOOTER */
 
 .page-footer {
   display: flex;
@@ -268,30 +385,81 @@ h2 {
   text-align: center;
 }
 
-[hidden] { display: none !important; }
+[hidden] {
+  display: none !important;
+}
+
+/* MOBILE RESPONSIVENESS */
 
 @media (max-width: 680px) {
-  .page-shell { width: min(100% - 28px, 540px); padding-top: 30px; }
-  .intro { margin-bottom: 46px; }
-  .intro-copy { line-height: 1.7; }
-  .question-card, .result-card { padding: 30px 22px 24px; border-radius: 23px; }
-  .answer-grid { grid-template-columns: 1fr; gap: 11px; }
-  .answer-option { min-height: 70px; padding: 17px 18px; border-radius: 18px; }
-  .progress-meta { align-items: flex-start; }
-  .eyebrow, .question-kicker { font-size: 0.64rem; }
-  .question-count { font-size: 0.64rem; }
-  .page-footer { flex-direction: column; margin-top: 36px; }
+  .page-shell {
+    width: min(100% - 28px, 540px);
+    padding-top: 30px;
+  }
+
+  .intro {
+    margin-bottom: 46px;
+  }
+
+  .intro-copy {
+    line-height: 1.7;
+  }
+
+  .question-card,
+  .result-card {
+    padding: 30px 22px 24px;
+    border-radius: 23px;
+  }
+
+  .answer-grid {
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+
+  .answer-option {
+    min-height: 70px;
+    padding: 17px 18px;
+    border-radius: 18px;
+  }
+
+  .progress-meta {
+    align-items: flex-start;
+  }
+
+  .eyebrow,
+  .question-kicker {
+    font-size: 0.64rem;
+  }
+
+  .question-count {
+    font-size: 0.64rem;
+  }
+
+  .restaurant-section {
+    margin-top: 29px;
+  }
+
+  .restaurant-card {
+    padding: 18px;
+  }
+
+  .restaurant-card h4 {
+    font-size: 1.08rem;
+  }
+
+  .page-footer {
+    flex-direction: column;
+    margin-top: 36px;
+  }
 }
+
+/* REDUCED MOTION ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
-}
-
-
-.result-subtitle {
-  margin: 8px 0 16px;
-  color: var(--gold-dark);
-  font-family: var(--display-font);
-  font-size: 1.15rem;
-  font-style: italic;
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
 }
