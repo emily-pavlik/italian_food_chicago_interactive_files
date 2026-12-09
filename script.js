@@ -150,13 +150,10 @@ const questions = [
 
 const results = {
   beef: {
-    title: "You're Chicago Italian Beef!",
+    title: "You Should Order Chicago Italian Beef!",
 
     copy:
-      "You appreciate bold flavors, local traditions, and food with a story behind it. Chicago Italian beef is the perfect match for your adventurous side. With tender, seasoned roast beef, flavorful au jus, and the option to add spicy giardiniera, this sandwich delivers the kind of iconic Chicago experience worth trying.",
-
-    note:
-      "THE CULTURAL CONNECTION: Italian beef reflects the influence of Chicago's Italian-American immigrant communities, transforming traditional meat preparations into one of the city's most recognizable sandwiches.",
+      "Based on your answers, you should try Chicago Italian Beef! You seem to appreciate bold flavors, local traditions, and the stories behind the food you eat. With tender, seasoned roast beef, savory au jus, and spicy giardiniera, this iconic Chicago sandwich brings together classic Italian-inspired flavors and a distinctly local identity.",
 
     restaurants: [
       {
@@ -183,13 +180,10 @@ const results = {
   },
 
   pizza: {
-    title: "You're Chicago Deep-Dish Pizza!",
+    title: "You Should Order Chicago Deep-Dish Pizza!",
 
     copy:
-      "You value creativity, comfort, and experiences that bring people together. Chicago deep-dish pizza is right up your alley. With its buttery crust, layers of melted cheese, hearty toppings, and rich tomato sauce, this iconic pie turns an ordinary meal into a memorable Chicago food experience.",
-
-    note:
-      "THE CULTURAL CONNECTION: First introduced in Chicago in 1943, deep-dish pizza demonstrates how Italian-inspired food traditions evolved into something uniquely American and distinctly Chicagoan.",
+      "Based on your answers, you should try Chicago Deep-Dish Pizza! You seem to appreciate creative meals, comforting flavors, and experiences that bring people together. With its buttery crust, layers of melted cheese, hearty toppings, and rich tomato sauce, this iconic Chicago specialty brings together familiar Italian-inspired flavors and a distinctly local identity.",
 
     restaurants: [
       {
@@ -220,10 +214,7 @@ const results = {
 
     copy:
       "Based on your answers, you should try Chicken Vesuvio! You seem to appreciate comforting meals, familiar ingredients, and the traditions behind the food you eat. With roasted chicken, golden potatoes, garlic, herbs, and white wine, this hearty Chicago specialty brings together classic Italian-inspired flavors and a distinctly local identity.",
-
-    note:
-      "YOUR CHICAGO FOOD STOPS: If Chicken Vesuvio sounds like your kind of meal, check out these three Chicago restaurants known for serving this Italian-American specialty. La Scarola, Via Carducci La Sorella, and The Village are all worth adding to your food list!",
-
+    
     restaurants: [
       {
         name: "La Scarola",
