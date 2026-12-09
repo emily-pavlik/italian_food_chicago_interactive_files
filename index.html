@@ -17,9 +17,9 @@
 
 <body>
   <main class="page-shell">
-
     <section class="experience" aria-labelledby="question-heading">
 
+      <!-- QUIZ PROGRESS -->
       <div class="progress-meta">
         <span class="eyebrow">EXPLORE YOUR FOOD STORY</span>
         <span id="question-count" class="question-count">Question 1 of 6</span>
@@ -37,89 +37,84 @@
         <div class="progress-fill" id="progress-fill"></div>
       </div>
 
-      <!-- QUESTION 1 -->
+      <!-- QUIZ QUESTIONS -->
       <div class="question-card" id="question-card">
-
         <p class="question-kicker" id="question-kicker">QUESTION 1</p>
 
-        <h2 id="question-heading">What's your ideal dining experience?</h2>
+        <h2 id="question-heading">Loading your first question...</h2>
 
-        <p class="question-context" id="question-context">
-          Think about the kind of meal you look forward to most.
-        </p>
+        <p class="question-context" id="question-context"></p>
 
-        <div class="answer-grid" id="answer-grid">
+        <div class="answer-grid" id="answer-grid"></div>
 
-          <label class="answer-option">
-            <input type="radio" name="quiz-answer" value="beef">
-            <span class="radio-mark"></span>
-            <span class="answer-text">A casual local spot with something iconic on the menu.</span>
-          </label>
-
-          <label class="answer-option">
-            <input type="radio" name="quiz-answer" value="pizza">
-            <span class="radio-mark"></span>
-            <span class="answer-text">A lively dinner with plenty of food to share.</span>
-          </label>
-
-          <label class="answer-option">
-            <input type="radio" name="quiz-answer" value="vesuvio">
-            <span class="radio-mark"></span>
-            <span class="answer-text">A cozy restaurant serving comforting, homemade-style meals.</span>
-          </label>
-
-          <label class="answer-option">
-            <input type="radio" name="quiz-answer" value="beef">
-            <span class="radio-mark"></span>
-            <span class="answer-text">A spontaneous food adventure somewhere new.</span>
-          </label>
-
-        </div>
-
-        <!-- NAVIGATION -->
+        <!-- QUESTION NAVIGATION -->
         <div class="navigation">
-          <button class="nav-button back-button" id="back-button" type="button" disabled>
+          <button
+            class="nav-button back-button"
+            id="back-button"
+            type="button"
+            disabled
+          >
             ← Back
           </button>
 
-          <button class="nav-button next-button" id="next-button" type="button" disabled>
+          <button
+            class="nav-button next-button"
+            id="next-button"
+            type="button"
+            disabled
+          >
             Next →
           </button>
         </div>
 
-        <p class="selection-hint" id="selection-hint" aria-live="polite">
-          Select an answer to continue.
-        </p>
-
+        <p
+          class="selection-hint"
+          id="selection-hint"
+          aria-live="polite"
+        ></p>
       </div>
 
-      <!-- RESULTS -->
-      <section class="result-card" id="result-card" hidden aria-live="polite">
-
+      <!-- QUIZ RESULTS -->
+      <section
+        class="result-card"
+        id="result-card"
+        hidden
+        aria-live="polite"
+      >
         <p class="question-kicker">YOUR CHICAGO DISH MATCH</p>
 
         <h2 id="result-title">Your food story</h2>
 
         <p id="result-copy"></p>
 
+        <!-- RESTAURANT RECOMMENDATIONS -->
         <div class="restaurant-section" id="restaurant-section">
+          <h3 class="restaurant-heading">
+            WHERE TO TRY IT IN CHICAGO
+          </h3>
 
-          <h3 class="restaurant-heading">WHERE TO TRY IT IN CHICAGO</h3>
-
-          <div class="restaurant-list" id="restaurant-list"></div>
-
+          <div
+            class="restaurant-list"
+            id="restaurant-list"
+          ></div>
         </div>
 
+        <!-- RESTART QUIZ -->
         <div class="navigation result-navigation">
-          <button class="nav-button back-button" id="restart-button" type="button">
+          <button
+            class="nav-button back-button"
+            id="restart-button"
+            type="button"
+          >
             ↻ Explore Again
           </button>
         </div>
-
       </section>
 
     </section>
 
+    <!-- FOOTER -->
     <footer class="page-footer">
       <span>
         Student-created concept. AI tools assisted with coding and development.
