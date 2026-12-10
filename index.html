@@ -1,165 +1,59 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<section class="question-card" id="question-card">
 
-  <meta
-    name="description"
-    content="Explore how Italian heritage, regional traditions, and cultural influences shaped Chicago's Italian-American food identity."
-  >
+  <div class="quiz-progress">
+    <p id="question-count">Question 1 of 6</p>
 
-  <title>From Italy to Chicago | Discover Your Food Match</title>
+    <div
+      class="progress-bar"
+      id="progress-bar"
+      role="progressbar"
+      aria-valuemin="1"
+      aria-valuemax="6"
+      aria-valuenow="1"
+    >
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+  </div>
 
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <div class="question-content">
+    <p class="question-kicker" id="question-kicker">
+      QUESTION 1
+    </p>
 
-  <link
-    href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Libre+Baskerville:wght@400;700&display=swap"
-    rel="stylesheet"
-  >
+    <h2 class="question-heading" id="question-heading">
+      Do you have Italian heritage?
+    </h2>
 
-  <!-- Stylesheet -->
-  <link rel="stylesheet" href="styles.css">
+    <p class="question-context" id="question-context">
+      Let's start by learning a little about your connection to Italian culture.
+    </p>
 
-  <!-- JavaScript -->
-  <script src="script.js" defer></script>
-</head>
+    <div class="answer-grid" id="answer-grid">
+      <!-- JavaScript will automatically add answer choices here. -->
+    </div>
 
-<body>
+    <p class="selection-hint" id="selection-hint" aria-live="polite"></p>
 
-  <main class="page-shell">
-
-    <section class="experience" aria-labelledby="question-heading">
-
-      <!-- QUIZ HEADER -->
-      <div class="progress-meta">
-        <span class="eyebrow">EXPLORE YOUR FOOD STORY</span>
-        <span id="question-count" class="question-count">
-          Question 1 of 6
-        </span>
-      </div>
-
-      <!-- PROGRESS BAR -->
-      <div
-        class="progress-track"
-        id="progress-bar"
-        role="progressbar"
-        aria-label="Questionnaire progress"
-        aria-valuemin="0"
-        aria-valuemax="6"
-        aria-valuenow="1"
+    <div class="quiz-navigation">
+      <button
+        type="button"
+        id="back-button"
+        class="back-button"
+        disabled
       >
-        <div class="progress-fill" id="progress-fill"></div>
-      </div>
+        ← Back
+      </button>
 
-      <!-- QUESTION CARD -->
-      <div class="question-card" id="question-card">
-
-        <p class="question-kicker" id="question-kicker">
-          QUESTION 1
-        </p>
-
-        <h2 id="question-heading">
-          Loading your first question...
-        </h2>
-
-        <p class="question-context" id="question-context"></p>
-
-        <!-- JavaScript inserts answer choices here -->
-        <div class="answer-grid" id="answer-grid"></div>
-
-        <!-- QUESTION NAVIGATION -->
-        <div class="navigation">
-
-          <button
-            class="nav-button back-button"
-            id="back-button"
-            type="button"
-            disabled
-          >
-            ← Back
-          </button>
-
-          <button
-            class="nav-button next-button"
-            id="next-button"
-            type="button"
-            disabled
-          >
-            Next →
-          </button>
-
-        </div>
-
-        <p
-          class="selection-hint"
-          id="selection-hint"
-          aria-live="polite"
-        ></p>
-
-      </div>
-
-      <!-- RESULT CARD -->
-      <section
-        class="result-card"
-        id="result-card"
-        hidden
-        aria-live="polite"
+      <button
+        type="button"
+        id="next-button"
+        class="next-button"
+        disabled
       >
+        Next →
+      </button>
+    </div>
+  </div>
 
-        <p class="question-kicker">
-          YOUR CHICAGO DISH MATCH
-        </p>
-
-        <h2 id="result-title">
-          Your food story
-        </h2>
-
-        <p class="result-copy" id="result-copy"></p>
-
-        <!-- RESTAURANT RECOMMENDATIONS -->
-        <div class="restaurant-section" id="restaurant-section">
-
-          <h3 class="restaurant-heading">
-            WHERE TO TRY IT IN CHICAGO
-          </h3>
-
-          <!-- JavaScript inserts all three restaurant cards here -->
-          <div
-            class="restaurant-list"
-            id="restaurant-list"
-          ></div>
-
-        </div>
-
-        <!-- RESTART BUTTON -->
-        <div class="navigation result-navigation">
-
-          <button
-            class="nav-button back-button"
-            id="restart-button"
-            type="button"
-          >
-            ↻ Explore Again
-          </button>
-
-        </div>
-
-      </section>
-
-    </section>
-
-    <!-- FOOTER -->
-    <footer class="page-footer">
-      <span>
-        Student-created concept. AI tools assisted with coding and development.
-      </span>
-    </footer>
-
-  </main>
-
-</body>
-</html>
+</section>
