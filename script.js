@@ -4,6 +4,34 @@
 // ==========================================
 
 const questions = [
+  // QUESTION 1: ITALIAN HERITAGE
+  {
+    question: "Do you have Italian heritage?",
+    context: "Let's start by learning a little about your connection to Italian culture.",
+    score: false,
+    answers: [
+      { text: "Yes, Italian ancestry.", value: "heritage" },
+      { text: "Yes, ancestry from multiple regions.", value: "heritage" },
+      { text: "No, but I have connections to Italian culture.", value: "heritage" },
+      { text: "No Italian heritage.", value: "heritage" }
+    ]
+  },
+
+  // QUESTION 2: REGION OF ITALY
+  {
+    question: "If you have Italian heritage, which region of Italy is your family connected to?",
+    context: "Italian food traditions can vary across different regions.",
+    score: false,
+    answers: [
+      { text: "Northern Italy", value: "heritage" },
+      { text: "Central Italy", value: "heritage" },
+      { text: "Southern Italy", value: "heritage" },
+      { text: "Multiple regions", value: "heritage" },
+      { text: "I'm not sure / Not applicable.", value: "heritage" }
+    ]
+  },
+
+  // QUESTION 3: DINING EXPERIENCE
   {
     question: "What's your ideal dining experience?",
     context: "Think about the kind of meal you look forward to most.",
@@ -14,6 +42,8 @@ const questions = [
       { text: "A spontaneous food adventure somewhere new.", value: "beef" }
     ]
   },
+
+  // QUESTION 4: FLAVORS
   {
     question: "Which flavors are you most drawn to?",
     context: "Everyone has a different idea of the perfect combination.",
@@ -24,16 +54,8 @@ const questions = [
       { text: "A little bit of everything!", value: "pizza" }
     ]
   },
-  {
-    question: "You're planning a night out in Chicago. What's the plan?",
-    context: "Picture an evening exploring the city's food scene.",
-    answers: [
-      { text: "Find a neighborhood favorite that locals swear by.", value: "beef" },
-      { text: "Get a table with friends and order something to share.", value: "pizza" },
-      { text: "Enjoy a relaxed dinner at a classic Italian-American restaurant.", value: "vesuvio" },
-      { text: "Follow the recommendations and see where the night takes me.", value: "beef" }
-    ]
-  },
+
+  // QUESTION 5: MEMORABLE MEALS
   {
     question: "What makes a meal memorable?",
     context: "Think beyond the food itself.",
@@ -44,6 +66,8 @@ const questions = [
       { text: "A dish with a story and a connection to its city.", value: "beef" }
     ]
   },
+
+  // QUESTION 6: COMFORT FOOD
   {
     question: "Choose your ideal comfort food.",
     context: "Sometimes the simplest meals are the most satisfying.",
@@ -52,16 +76,6 @@ const questions = [
       { text: "A hearty slice of pizza with plenty of cheese.", value: "pizza" },
       { text: "Roasted chicken, golden potatoes, and herbs.", value: "vesuvio" },
       { text: "Something filling, familiar, and delicious.", value: "vesuvio" }
-    ]
-  },
-  {
-    question: "What's your approach to trying something new?",
-    context: "Your food personality might say more than you think.",
-    answers: [
-      { text: "I'm always looking for bold flavors and local specialties.", value: "beef" },
-      { text: "I love trying creative twists on familiar favorites.", value: "pizza" },
-      { text: "I gravitate toward traditional dishes with familiar ingredients.", value: "vesuvio" },
-      { text: "If it looks delicious, I'm willing to give it a try!", value: "pizza" }
     ]
   }
 ];
@@ -192,7 +206,7 @@ const selectionHint = document.getElementById("selection-hint");
 const resultTitle = document.getElementById("result-title");
 const resultCopy = document.getElementById("result-copy");
 
-// This container displays all three restaurant cards.
+// This container displays the restaurant cards.
 const restaurantList = document.getElementById("restaurant-list");
 
 
@@ -238,6 +252,8 @@ function displayQuestion() {
     answerText.className = "answer-text";
     answerText.textContent = answer.text;
 
+    // Keep previously selected answers visible
+    // when someone navigates backward.
     if (selectedAnswers[currentQuestion] === index) {
       radioInput.checked = true;
       answerLabel.classList.add("selected");
@@ -289,6 +305,13 @@ function calculateResult() {
   };
 
   selectedAnswers.forEach((answerIndex, questionIndex) => {
+
+    // Heritage questions are saved but do not
+    // count toward the final food recommendation.
+    if (questions[questionIndex].score === false) {
+      return;
+    }
+
     if (answerIndex !== null) {
       const answer = questions[questionIndex].answers[answerIndex];
       scores[answer.value]++;
@@ -301,10 +324,16 @@ function calculateResult() {
     (key) => scores[key] === highestScore
   );
 
-  // If there is a tie, use the most recent answer
-  // that belongs to one of the tied categories.
+  // If there is a tie, use the most recent food-related
+  // answer that belongs to one of the tied categories.
   if (tiedResults.length > 1) {
     for (let i = selectedAnswers.length - 1; i >= 0; i--) {
+
+      // Skip the two Italian heritage questions.
+      if (questions[i].score === false) {
+        continue;
+      }
+
       const answerIndex = selectedAnswers[i];
 
       if (answerIndex !== null) {
@@ -377,7 +406,7 @@ function displayResults() {
   resultTitle.textContent = result.title;
   resultCopy.textContent = result.copy;
 
-  // Display all three restaurant recommendations.
+  // Display the restaurant recommendations.
   displayRestaurants(result.restaurants);
 
   window.scrollTo({
